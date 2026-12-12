@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lab reports</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--line:#e2e8f0;--line2:#cbd5e1;--bg:#f8fafc;--blue:#2563eb;--red:#dc2626;--green:#16a34a;--amber:#d97706}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,Roboto,"Segoe UI",Arial,sans-serif}
+button{font-family:inherit}
+.page{padding:16px 14px 40px}
+h1{font-size:28px;line-height:1.15;margin:2px 0 2px;font-weight:800;letter-spacing:-.3px}
+.subt{color:var(--mut);font-size:15px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.btn{border:1px solid var(--line2);background:#fff;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.grn{background:#059669;border-color:#059669;color:#fff}
+.btn:active{opacity:.8}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff}
+.seg{max-width:100%;overflow-x:auto}.seg button{border:0;border-right:1px solid var(--line);background:#fff;padding:10px 11px;font-size:14px;white-space:nowrap;flex:none;font-weight:600;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--blue);color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;gap:11px;align-items:center;box-shadow:0 1px 2px #0f172a10}
+.tile .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.tile .l{font-size:10.5px;font-weight:700;color:var(--mut);letter-spacing:.6px;text-transform:uppercase}
+.tile .n{font-size:26px;font-weight:800;line-height:1.1}
+.search{position:relative;margin:0 0 12px}
+.search input{width:100%;padding:13px 14px 13px 42px;font-size:16px;border:1px solid var(--line2);border-radius:14px;background:#fff;color:var(--ink);outline:none}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb30}
+.search span{position:absolute;left:14px;top:12px;font-size:17px}
+.pill{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:16px;margin:4px 0 12px}
+.pill small{font-weight:500;opacity:.9;font-size:14px}
+.pcard{background:#fff;border:1px solid var(--line);border-top:7px solid var(--green);border-radius:20px;margin:0 0 14px;box-shadow:0 1px 3px #0f172a14;overflow:hidden}
+.pcard.bad{border-top-color:var(--red)}.pcard.warn{border-top-color:var(--amber)}.pcard.none{border-top-color:#94a3b8}
+.pcard:active{background:#f8fafc}
+.ph{padding:14px 16px 10px;display:flex;gap:10px;align-items:flex-start}
+.ph .t{flex:1;min-width:0}
+.bed{color:var(--blue);font-weight:800;font-size:22px}
+.nm{font-weight:800;font-size:22px;margin-left:6px;overflow-wrap:anywhere}
+.chip{display:inline-block;background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:5px 11px;font-size:14px;font-weight:700;white-space:nowrap}
+.meta{color:var(--mut);font-size:14.5px;margin-top:3px}
+.vals{padding:0 16px 8px;font-size:14.5px;color:#334155}
+.vals b{color:var(--ink)}
+.tags{padding:0 16px 12px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:700;border-radius:9px;padding:4px 10px;background:#f1f5f9;color:#334155}
+.tag.bad{background:#fee2e2;color:#b91c1c}.tag.ok{background:#dcfce7;color:#15803d}.tag.warn{background:#fef3c7;color:#b45309}
+.pf{border-top:1px solid #f1f5f9;padding:11px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.pf .btn{padding:9px 13px;font-size:14.5px;border-radius:12px}
+.bar{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid var(--line);padding:12px 14px;position:sticky;top:0;z-index:6}
+.bar .bk{font-size:22px;border:0;background:none;padding:2px 6px}
+.bar .tt{font-weight:800;font-size:19px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 3px #0f172a10}
+.card.big{border-top:7px solid #94a3b8}.card.bad{border-top-color:var(--red)}.card.ok{border-top-color:var(--green)}.card.warn{border-top-color:var(--amber)}
+.card .h{font-weight:700;color:#334155}
+.card .o{font-size:20px;font-weight:800;margin:3px 0}
+.card .o.bad{color:#b91c1c}.card .o.ok{color:#15803d}
+.card .ln{font-size:15px;margin:3px 0}
+.sub{color:var(--mut);font-size:13px;font-weight:500}
+.lbl{font-weight:800;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:10px 0 3px}
+.ab{display:inline-block;border-radius:8px;padding:3px 9px;margin:2px 4px 2px 0;font-size:13.5px;font-weight:600}
+.cs{background:#dcfce7;color:#166534}.ci{background:#fef3c7;color:#92400e}.cr{background:#fee2e2;color:#991b1b}
+h2{font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px;font-weight:800}
+.stiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+.st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.st .l{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.st .v{font-size:23px;font-weight:800}
+.st .d{font-size:12px;color:var(--mut)}
+.up{color:var(--red)}.dn{color:var(--blue)}
+.wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;max-height:calc(100vh - 230px)}
+table{border-collapse:separate;border-spacing:0;font-size:15px;width:max-content;min-width:100%}
+th,td{padding:10px 13px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center;white-space:nowrap}
+th{position:sticky;top:0;background:#1e293b;color:#fff;z-index:2;font-size:13px}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left;font-weight:700;background:#f8fafc;z-index:1;min-width:92px}
+th:first-child{background:#1e293b;z-index:3}
+tr.band td{background:#334155!important;color:#fff;font-size:11.5px;letter-spacing:.7px;text-align:left;font-weight:800;padding:6px 13px}
+td.last{background:#eff6ff;font-weight:700}
+.o1{padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:15px}.o1:last-child{border:0}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.pre button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;color:#334155}.pre button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.hi{color:#dc2626;font-weight:800}.lo{color:#2563eb;font-weight:800}.crit{background:#fee2e2;color:#991b1b;border-radius:6px;padding:1px 6px;font-weight:800}
+.obtns{display:flex;gap:8px;flex-wrap:wrap}.btn.orig.refetch{color:#475569;border-color:#e2e8f0;background:#fff}
+.btn.orig{font-size:13.5px;padding:8px 12px;border-radius:11px;color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff}
+.empty{padding:36px 18px;text-align:center;color:var(--mut);background:#fff;border:1px dashed var(--line2);border-radius:18px}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+#prog{height:3px;background:#dbeafe;display:none;position:sticky;top:0;z-index:9}#prog i{display:block;height:100%;width:0;background:var(--blue)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:20}
+.ustate{font-size:12.5px;font-weight:700;margin:4px 0 0}.ustate.s1{color:#15803d}.ustate.s2{color:#b45309}.ustate.s3{color:#b91c1c}.ustate.s0{color:#64748b}
+.lastrun{border-radius:14px;padding:10px 13px;margin:0 0 10px;font-size:14px;font-weight:700;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}.lastrun.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}.lastrun small{display:block;font-weight:600;font-size:12.5px;margin-top:3px}
+.setup{background:#eff6ff;border:1px solid #bfdbfe;border-radius:16px;padding:12px 13px;margin:0 0 12px}.setup h3{margin:0 0 8px;font-size:17px}.setup .si{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #dbeafe;font-size:14.5px}.setup .si .ok{color:#15803d;font-weight:800}.setup .si span.t{flex:1}.setup .si.done span.t{color:#64748b;text-decoration:line-through}
+</style></head><body>
+<div id="prog"><i></i></div>
+<div id="home" class="page">
+  <h1>🧪 Lab Reports</h1>
+  <div class="subt">Each patient's latest reports, ready for rounds</div>
+  <div class="row"><button class="btn grn" id="goCollect">⬇️ Update</button><button class="btn pri" id="goExport">⬆️ Export &amp; send</button><button class="btn" id="reload" title="Reload">↻</button></div>
+  <div id="setup" style="display:none"></div>
+  <div id="lastrun" style="display:none"></div>
+  <div id="bad" style="display:none"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="search"><span>🔍</span><input id="q" type="search" placeholder="Search name, CR no. or bed" autocomplete="off"></div>
+  <div class="row"><div class="seg" id="flt"><button data-f="cur" class="on">🏥 Inside</button><button data-f="new">🆕 What's new</button><button data-f="all">📚 All</button></div></div>
+  <div class="pre" id="newopts" style="display:none"><button data-n="y" class="on">Since yesterday</button><button data-n="24">Last 24 h</button></div>
+  <div id="msg" class="pill" style="display:none"></div>
+  <div id="list"></div>
+</div>
+<div id="detail" style="display:none"></div>
+<div id="sheet" style="display:none;position:fixed;inset:0;background:#0f172a99;z-index:30"><div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px 24px">
+  <div style="font-weight:800;font-size:19px;margin-bottom:10px">⬆️ Export &amp; send</div>
+  <div class="subt" style="margin-bottom:6px">Whose reports?</div>
+  <div class="pre" id="shWho"><button data-w="one" id="shOne">This patient</button><button data-w="adm" class="on">Admitted patients</button><button data-w="all">Everyone stored</button></div>
+  <div class="subt" style="margin:10px 0 6px">How far back?</div>
+  <div class="pre" id="shOpts"><button data-d="1">Last 24 h</button><button data-d="3" class="on">Last 3 days</button><button data-d="7">Last 7 days</button><button data-d="all">Whole stay</button></div>
+  <div class="row" style="margin-top:14px"><button class="btn pri" id="shPdf" style="flex:1">📄 Make PDF &amp; share</button></div>
+  <div class="row"><button class="btn grn" id="shDash" style="flex:1">⬆️ Send to dashboard</button><button class="btn" id="shNo">Cancel</button></div>
+  <div class="subt" style="margin-top:8px">The dashboard shows a preview first and does not duplicate what it already has.</div></div></div>
+<div id="toast"></div>
+<script src="lib/pdf.min.js"></script>
+<script src="parser.js"></script><script src="labs.js"></script><script src="mapper.js"></script>
+<script src="rounds.js"></script>
+</body></html>

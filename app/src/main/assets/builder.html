@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><script src="shim.js"></script><link rel="icon" href="icons/icon48.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saved reports — export</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.4 Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+.top{background:#fff;border-bottom:1px solid #e2e8f0;padding:14px 16px;position:sticky;top:0;z-index:5}.top h1{font-size:20px;margin:0;font-weight:800}.top div{color:#64748b;font-size:13px}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+.box{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px #0f172a10}
+.box h2{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#64748b;margin:0 0 10px;font-weight:800}
+.big{display:flex;align-items:center;gap:12px}.big .ic{width:46px;height:46px;border-radius:14px;background:#dbeafe;display:flex;align-items:center;justify-content:center;font-size:24px}.big b{font-size:22px;display:block;line-height:1.1}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pre button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:13.5px;color:#334155;cursor:pointer}
+.pre button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}label{display:block;font-weight:700;font-size:12px;color:#334155;margin:0 0 4px}
+input[type=date]{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff;color:#1e293b}
+.chk{display:flex;gap:9px;align-items:center;font-weight:500;margin:10px 0 0;font-size:14px}.chk input{width:18px;height:18px;margin:0}
+button.b{border:0;border-radius:14px;padding:14px 16px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;color:#fff;background:#2563eb;width:100%;margin:0 0 8px}
+button.b.g{background:#fff;color:#334155;border:1px solid #cbd5e1}button.b.r{background:#fff;color:#b91c1c;border:1px solid #fecaca}button.b:disabled{opacity:.5}
+.hint{color:#64748b;font-size:12.5px;margin-top:6px}
+#log{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:10px;height:200px;overflow:auto;white-space:pre-wrap;font:12px ui-monospace,Consolas,monospace;margin-top:8px}
+details summary{cursor:pointer;font-weight:700;color:#475569;margin:4px 0 8px}
+body.auto .wrap>*:not(.top){display:none}body.auto .top div:after{content:" — building… this tab closes by itself"}
+</style></head><body>
+<div class="top"><h1>📄 Saved reports</h1><div>Export a PDF or Excel for any dates</div></div>
+<div class="wrap">
+<div class="box big"><div class="ic">📦</div><div><b id="count">…</b><span class="hint" style="margin:0">every report collected so far is kept here</span></div></div>
+<div class="box"><h2>Which dates?</h2>
+<div class="pre" id="pre"><button data-d="0">Today</button><button data-d="1">Yesterday</button><button data-d="3">Last 3 days</button><button data-d="7">Last 7 days</button><button data-d="30">Last 30 days</button><button data-d="all" class="on">Everything</button></div>
+<div class="two"><div><label for="d1">Collected from</label><input type="date" id="d1"></div><div><label for="d2">to</label><input type="date" id="d2"></div></div>
+<div class="hint">Leave both blank for all dates. Pick any custom range, for example one patient’s whole stay.</div>
+<label class="chk"><input type="checkbox" id="inv" checked> Include all other investigations (CBC, biochemistry, blood gas, coagulation, CRP …)</label>
+<label class="chk"><input type="checkbox" id="adm"> Only patients currently admitted (from the dashboard list)</label>
+</div>
+<button class="b" id="pdf">📄 Export PDF summary</button>
+<button class="b g" id="go">📊 Export Excel (reports.xlsx)</button>
+<details class="box"><summary>More</summary>
+<div class="hint" style="margin:0 0 8px">Optional: add PDFs from your computer too</div><input type="file" id="extra" multiple accept="application/pdf">
+<div style="margin-top:12px"><button class="b g" id="ref" style="width:auto;display:inline-block;padding:10px 14px">↻ Refresh count</button> <button class="b r" id="clr" style="width:auto;display:inline-block;padding:10px 14px">🗑 Forget all saved reports</button></div></details>
+<div id="log"></div>
+</div>
+<script src="lib/pdf.min.js"></script><script src="lib/xlsx.full.min.js"></script><script src="lib/jspdf.umd.min.js"></script><script src="lib/jspdf.plugin.autotable.min.js"></script><script src="parser.js"></script><script src="labs.js"></script><script src="mapper.js"></script><script src="summary.js"></script><script src="builder-patch.js"></script><script src="excel.js"></script>
+</body></html>
